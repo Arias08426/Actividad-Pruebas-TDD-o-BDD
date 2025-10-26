@@ -1,0 +1,11 @@
+Feature: Sistema de Reservas
+
+  Scenario: Reservar un espacio disponible
+    Given que el espacio "Sala A" está libre
+    When el usuario realiza una reserva para "Sala A" el "25/10/2025 a las 10:00"
+    Then el sistema confirma la reserva
+
+  Scenario: Intentar reservar un espacio ocupado
+    Given que el espacio "Sala A" ya está reservado para "25/10/2025 a las 10:00"
+    When otro usuario intenta reservar la misma sala y horario
+    Then el sistema muestra "Horario no disponible"
